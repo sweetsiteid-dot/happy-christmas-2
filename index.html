@@ -1,0 +1,3592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>VELVET NOËL — A Maroon Christmas Chronicle</title>
+
+  <!-- Editorial Typography: Playfair Display, Plus Jakarta Sans & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — DEEP VELVET MAROON, WINE & ROSE GOLD
+       ========================================================================== */
+    :root {
+      --wine-void: #120609;
+      --velvet-deep: #1D090E;
+      --velvet-mid: #330E17;
+      --velvet-wine: #561726;
+      --velvet-bright: #7A2337;
+
+      --rose-gold: #D9B496;
+      --rose-gold-soft: #EED5BF;
+      --rose-gold-dim: rgba(217, 180, 150, 0.24);
+      --champagne: #E8D2AE;
+
+      --pearl: #F6ECE8;
+      --pearl-muted: rgba(246, 236, 232, 0.68);
+      --pearl-faint: rgba(246, 236, 232, 0.42);
+      --linen: #F2E7DC;
+      --linen-deep: #E5D5C4;
+      --ink: #2C141A;
+      --ink-soft: #68444B;
+
+      --hairline: rgba(232, 210, 174, 0.16);
+      --hairline-strong: rgba(232, 210, 174, 0.34);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: 'Caveat', cursive;
+
+      --topbar-h: 58px;
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--wine-void);
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-x: clip;
+      background-color: var(--wine-void);
+      /* Warm layered silk glow without heavy GPU filters */
+      background-image:
+        radial-gradient(ellipse 85% 50% at 50% 0%, rgba(112, 28, 48, 0.46) 0%, transparent 72%),
+        radial-gradient(ellipse 70% 45% at 15% 48%, rgba(86, 23, 38, 0.28) 0%, transparent 68%),
+        radial-gradient(ellipse 70% 50% at 88% 82%, rgba(74, 18, 32, 0.34) 0%, transparent 70%),
+        linear-gradient(180deg, #16070B 0%, #1F0A10 46%, #120609 100%);
+      color: var(--pearl);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.curtain-locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Subtle editorial scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--wine-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(217, 180, 150, 0.32);
+    }
+
+    /* ==========================================================================
+       2. UNIFIED AMBIENT CANVAS (DUST, SPARKLES & WISH LANTERNS)
+       ========================================================================== */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 115;
+      transform: translateZ(0);
+    }
+
+    /* ==========================================================================
+       3. VELVET CURTAIN & MINIMAL PIN LOCK (PIN: 1111)
+       ========================================================================== */
+    #curtain-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      transition: visibility 0.06s linear 1.72s;
+    }
+
+    #curtain-stage.is-open {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Warm theatrical spotlight flare behind parting curtains */
+    .curtain-stage-flare {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: 135vmax;
+      height: 135vmax;
+      transform: translate3d(-50%, -50%, 0) scale3d(0.28, 0.28, 1);
+      background: radial-gradient(
+        circle at center,
+        rgba(246, 224, 192, 0.42) 0%,
+        rgba(217, 180, 150, 0.2) 22%,
+        rgba(122, 35, 55, 0.14) 48%,
+        transparent 70%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    #curtain-stage.is-unlocking .curtain-stage-flare {
+      opacity: 0.72;
+      transform: translate3d(-50%, -50%, 0) scale3d(0.45, 0.45, 1);
+      transition: opacity 0.45s ease, transform 0.6s var(--ease-silk);
+    }
+
+    #curtain-stage.is-open .curtain-stage-flare {
+      animation: stageFlareReveal 1.35s var(--ease-silk) forwards;
+    }
+
+    @keyframes stageFlareReveal {
+      0% {
+        opacity: 0.85;
+        transform: translate3d(-50%, -50%, 0) scale3d(0.45, 0.45, 1);
+      }
+      38% {
+        opacity: 0.65;
+        transform: translate3d(-50%, -50%, 0) scale3d(0.92, 0.92, 1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale3d(1.22, 1.22, 1);
+      }
+    }
+
+    /* Glowing vertical light seam spilling between the closed curtains */
+    .curtain-seam-glow {
+      position: absolute;
+      top: -4%;
+      bottom: -4%;
+      left: 50%;
+      width: 48px;
+      transform: translate3d(-50%, 0, 0) scaleX(0.18);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 180, 150, 0.24) 24%,
+        rgba(255, 240, 218, 0.92) 50%,
+        rgba(217, 180, 150, 0.24) 76%,
+        transparent 100%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease, transform 0.45s var(--ease-silk);
+    }
+
+    #curtain-stage.is-unlocking .curtain-seam-glow {
+      opacity: 0.95;
+      transform: translate3d(-50%, 0, 0) scaleX(1.25);
+    }
+
+    #curtain-stage.is-open .curtain-seam-glow {
+      opacity: 0;
+      transform: translate3d(-50%, 0, 0) scaleX(4.4);
+      transition: opacity 0.82s ease 0.14s, transform 1.05s var(--ease-silk);
+    }
+
+    /* Rich draped theatrical velvet panels anchored at top outer corners */
+    .curtain-panel {
+      position: absolute;
+      top: -4%;
+      height: 112%;
+      width: 53.5%;
+      z-index: 3;
+      will-change: transform;
+      background-color: #21080F;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(12, 3, 6, 0.62) 0%,
+          rgba(122, 34, 54, 0.12) 28%,
+          rgba(12, 3, 6, 0.16) 66%,
+          rgba(8, 2, 4, 0.72) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(8, 2, 4, 0.42) 0%,
+          rgba(104, 28, 46, 0.25) 7%,
+          rgba(14, 4, 7, 0.44) 15%,
+          rgba(130, 38, 60, 0.24) 26%,
+          rgba(10, 3, 6, 0.48) 37%,
+          rgba(112, 30, 49, 0.26) 49%,
+          rgba(16, 4, 8, 0.42) 60%,
+          rgba(138, 42, 66, 0.24) 72%,
+          rgba(12, 3, 6, 0.46) 83%,
+          rgba(118, 34, 54, 0.22) 93%,
+          rgba(6, 1, 3, 0.58) 100%
+        ),
+        linear-gradient(180deg, #3D101C 0%, #240911 54%, #130508 100%);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Rim-light shimmer catching the velvet edge as the golden seam opens */
+    .curtain-panel::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .curtain-panel.left {
+      left: -3%;
+      transform-origin: top left;
+      box-shadow: inset -18px 0 38px rgba(0, 0, 0, 0.48);
+    }
+
+    .curtain-panel.left::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(246, 219, 186, 0.28) 0%, rgba(217, 180, 150, 0.08) 45%, transparent 100%);
+    }
+
+    .curtain-panel.right {
+      right: -3%;
+      transform-origin: top right;
+      box-shadow: inset 18px 0 38px rgba(0, 0, 0, 0.48);
+    }
+
+    .curtain-panel.right::after {
+      left: 0;
+      background: linear-gradient(90deg, rgba(246, 219, 186, 0.28) 0%, rgba(217, 180, 150, 0.08) 45%, transparent 100%);
+    }
+
+    #curtain-stage.is-unlocking .curtain-panel::after {
+      opacity: 1;
+    }
+
+    /* Delicate rose-gold braided inner trim & silk tieback tassel */
+    .curtain-trim {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        rgba(232, 210, 174, 0.14) 0%,
+        rgba(238, 213, 191, 0.62) 44%,
+        rgba(217, 180, 150, 0.52) 66%,
+        rgba(232, 210, 174, 0.16) 100%
+      );
+      pointer-events: none;
+    }
+
+    .curtain-panel.left .curtain-trim { right: 0; }
+    .curtain-panel.right .curtain-trim { left: 0; }
+
+    .curtain-tassel {
+      position: absolute;
+      top: 56%;
+      width: 14px;
+      height: 54px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0.85;
+    }
+
+    .curtain-panel.left .curtain-tassel { right: 12px; }
+    .curtain-panel.right .curtain-tassel { left: 12px; }
+
+    .curtain-tassel::before {
+      content: '';
+      width: 1px;
+      height: 24px;
+      background: linear-gradient(180deg, rgba(217, 180, 150, 0.2), #EED5BF);
+    }
+
+    .curtain-tassel::after {
+      content: '';
+      width: 10px;
+      height: 26px;
+      border-radius: 50% 50% 35% 35% / 38% 38% 62% 62%;
+      background: linear-gradient(180deg, #F3DAC2 0%, #C89B75 55%, #8D6242 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Phase 1: subtle anticipation peek before grand sweep */
+    #curtain-stage.is-unlocking .curtain-panel.left {
+      transform: translate3d(-3.2%, 0, 0) rotate(0.75deg);
+      transition: transform 0.48s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    #curtain-stage.is-unlocking .curtain-panel.right {
+      transform: translate3d(3.2%, 0, 0) rotate(-0.75deg);
+      transition: transform 0.48s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    /* Phase 2: majestic draped sweep parting cleanly from top corners */
+    #curtain-stage.is-open .curtain-panel.left {
+      transform: translate3d(-108%, -3%, 0) scaleX(0.68) rotate(5.8deg);
+      transition: transform 1.38s cubic-bezier(0.66, 0.02, 0.2, 1);
+    }
+
+    #curtain-stage.is-open .curtain-panel.right {
+      transform: translate3d(108%, -3%, 0) scaleX(0.68) rotate(-5.8deg);
+      transition: transform 1.38s cubic-bezier(0.66, 0.02, 0.2, 1);
+    }
+
+    /* Upper velvet swag valance arching gracefully across the ceiling */
+    .curtain-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: clamp(58px, 11vw, 108px);
+      z-index: 5;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 0.85s var(--ease-silk);
+    }
+
+    .curtain-valance svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #curtain-stage.is-open .curtain-valance {
+      transform: translate3d(0, -110%, 0);
+      transition: transform 1.15s cubic-bezier(0.65, 0.02, 0.2, 1) 0.24s;
+    }
+
+    .pin-overlay {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 310px;
+      padding: 20px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.42s var(--ease-silk), transform 0.42s var(--ease-silk);
+    }
+
+    #curtain-stage.is-unlocking .pin-overlay,
+    #curtain-stage.is-open .pin-overlay {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0) scale3d(0.95, 0.95, 1);
+      pointer-events: none;
+    }
+
+    .pin-overlay.is-shaking {
+      animation: pinShake 0.42s ease-in-out;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-9px, 0, 0); }
+      40% { transform: translate3d(9px, 0, 0); }
+      65% { transform: translate3d(-6px, 0, 0); }
+      85% { transform: translate3d(5px, 0, 0); }
+    }
+
+    .pin-issue {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    .pin-brand {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 8vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--pearl);
+      line-height: 1.08;
+    }
+
+    .pin-brand em {
+      font-style: italic;
+      color: var(--rose-gold-soft);
+    }
+
+    .pin-subtitle {
+      font-size: 0.8rem;
+      color: var(--pearl-muted);
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pin-diamonds {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .pin-diamond {
+      width: 11px;
+      height: 11px;
+      border: 1px solid rgba(217, 180, 150, 0.62);
+      transform: rotate(45deg);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .pin-diamond.is-filled {
+      background-color: var(--rose-gold-soft);
+      border-color: var(--rose-gold-soft);
+      transform: rotate(45deg) scale3d(1.18, 1.18, 1);
+    }
+
+    .pin-diamond.is-error {
+      background-color: #C95B67;
+      border-color: #C95B67;
+    }
+
+    .pin-diamond.is-ok {
+      background-color: #EED5BF;
+      border-color: #FFFFFF;
+      transform: rotate(45deg) scale3d(1.32, 1.32, 1);
+    }
+
+    .pin-status {
+      min-height: 22px;
+      font-size: 0.76rem;
+      color: #E99DA6;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .pin-status.is-ok {
+      color: var(--rose-gold-soft);
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 14px 18px;
+      justify-content: center;
+    }
+
+    .pin-key {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 210, 174, 0.24);
+      color: var(--pearl);
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      user-select: none;
+    }
+
+    .pin-key:hover {
+      border-color: var(--rose-gold);
+      background-color: rgba(217, 180, 150, 0.1);
+    }
+
+    .pin-key:active {
+      transform: scale3d(0.92, 0.92, 1);
+      background-color: rgba(217, 180, 150, 0.22);
+    }
+
+    .pin-key--ghost {
+      border-color: transparent;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    .pin-key--ghost:hover {
+      background-color: rgba(217, 180, 150, 0.08);
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       4. MINIMAL TOP EDITORIAL BAR & BOTTOM 2PX READING LINE
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--topbar-h) + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      padding-left: 20px;
+      padding-right: 16px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(18, 6, 9, 0.94) 0%, rgba(18, 6, 9, 0.65) 75%, transparent 100%);
+      border-bottom: 1px solid rgba(232, 210, 174, 0.08);
+      transition: opacity 0.8s ease 0.55s, transform 0.8s var(--ease-silk) 0.55s;
+    }
+
+    body.curtain-locked .topbar {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pearl);
+      white-space: nowrap;
+    }
+
+    .topbar-brand em {
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: var(--rose-gold);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold-soft);
+      padding: 6px 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .topbar-btn:hover {
+      opacity: 0.78;
+    }
+
+    .mini-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .mini-eq span {
+      width: 2px;
+      height: 4px;
+      background: var(--rose-gold);
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .mini-eq span:nth-child(1) { animation: eqPulse 0.75s ease-in-out infinite; }
+    .is-playing .mini-eq span:nth-child(2) { animation: eqPulse 0.55s ease-in-out infinite 0.18s; }
+    .is-playing .mini-eq span:nth-child(3) { animation: eqPulse 0.85s ease-in-out infinite 0.08s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .reading-rail {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(2px + env(safe-area-inset-bottom));
+      z-index: 65;
+      pointer-events: none;
+      background: rgba(246, 236, 232, 0.07);
+    }
+
+    .reading-fill {
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--velvet-bright), var(--rose-gold), var(--champagne));
+      will-change: width;
+    }
+
+    /* ==========================================================================
+       5. CONTINUOUS VERTICAL EDITORIAL STAGE
+       ========================================================================== */
+    .app-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: calc(var(--topbar-h) + env(safe-area-inset-top));
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .chapter-panel {
+      width: 100%;
+      padding: 60px 24px 68px;
+      border-bottom: 1px solid var(--hairline);
+      scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top) + 12px);
+      contain: layout style;
+    }
+
+    .chapter-panel:last-of-type {
+      border-bottom: none;
+      padding-bottom: 56px;
+    }
+
+    #panel-cover {
+      min-height: calc(100vh - var(--topbar-h));
+      min-height: calc(100dvh - var(--topbar-h) - env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 28px;
+      padding-bottom: 44px;
+      transform-origin: center 40%;
+      transition: transform 1.25s var(--ease-silk) 0.14s, opacity 1.05s ease 0.14s;
+    }
+
+    body.curtain-locked #panel-cover {
+      opacity: 0.52;
+      transform: translate3d(0, 18px, 0) scale3d(0.955, 0.955, 1);
+      transition: none;
+    }
+
+    .chapter-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 12px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 7vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--pearl);
+      margin-bottom: 12px;
+    }
+
+    .chapter-title em {
+      font-style: italic;
+      color: var(--rose-gold-soft);
+    }
+
+    .chapter-desc {
+      font-size: 0.9rem;
+      color: var(--pearl-muted);
+      max-width: 48ch;
+      margin-bottom: 34px;
+    }
+
+    /* ==========================================================================
+       6. CHAPTER 01 — EDITORIAL COVER & LIVE LOVE COUNTER
+       ========================================================================== */
+    .cover-issue {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 24px;
+    }
+
+    .cover-issue::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--rose-gold);
+      opacity: 0.7;
+    }
+
+    .cover-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 12.5vw, 4.9rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      color: var(--pearl);
+    }
+
+    .cover-headline em {
+      display: block;
+      font-style: italic;
+      color: var(--rose-gold-soft);
+      font-size: 0.86em;
+      margin-top: 4px;
+    }
+
+    .cover-dedication {
+      font-family: var(--font-hand);
+      font-size: 1.65rem;
+      color: var(--champagne);
+      margin-top: 16px;
+    }
+
+    .cover-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--pearl-muted);
+      max-width: 42ch;
+    }
+
+    /* Hairline live love counter (zero boxes) */
+    .love-counter {
+      margin-top: 34px;
+      padding: 18px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .counter-unit {
+      text-align: left;
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 6vw, 2.05rem);
+      line-height: 1.05;
+      color: var(--pearl);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-top: 4px;
+    }
+
+    /* Editorial numbered contents list */
+    .contents-list {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contents-link {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      transition: transform 0.25s var(--ease-silk), border-color 0.25s ease;
+    }
+
+    .contents-link:last-child {
+      border-bottom: none;
+    }
+
+    .contents-link:hover {
+      transform: translate3d(5px, 0, 0);
+      border-bottom-color: var(--hairline-strong);
+    }
+
+    .contents-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--rose-gold);
+      min-width: 24px;
+    }
+
+    .contents-body {
+      flex: 1;
+    }
+
+    .contents-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--pearl);
+    }
+
+    .contents-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--pearl-faint);
+      margin-top: 2px;
+    }
+
+    .contents-arrow {
+      font-size: 0.95rem;
+      color: var(--rose-gold);
+    }
+
+    .scroll-cue {
+      margin-top: 28px;
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(217, 180, 150, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      will-change: transform;
+      animation: cueBob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 4px, 0); }
+    }
+
+    /* ==========================================================================
+       7. CHAPTER 02 — VINYL PLAYER & 3-TRACK MIXTAPE
+       ========================================================================== */
+    .turntable-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 0 28px;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: min(230px, 68vw);
+      height: min(230px, 68vw);
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #161012 0px,
+          #161012 2px,
+          #251419 3px,
+          #161012 5px
+        );
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: vinylSpin 14s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+
+    .vinyl-disc.is-spinning {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg,
+        rgba(232, 210, 174, 0.14) 38deg,
+        transparent 80deg,
+        transparent 185deg,
+        rgba(217, 180, 150, 0.12) 225deg,
+        transparent 270deg
+      );
+      pointer-events: none;
+    }
+
+    .vinyl-label {
+      position: relative;
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #8A2A40, #46111D 78%);
+      border: 1px solid rgba(232, 210, 174, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .vinyl-label-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.72rem;
+      line-height: 1.1;
+      color: var(--rose-gold-soft);
+    }
+
+    .vinyl-spindle {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--wine-void);
+      border: 1px solid rgba(232, 210, 174, 0.65);
+      margin-top: 5px;
+    }
+
+    .vinyl-tonearm {
+      position: absolute;
+      top: 10px;
+      right: calc(50% - min(132px, 39vw));
+      width: 72px;
+      height: 120px;
+      transform-origin: 54px 14px;
+      transform: rotate(-22deg);
+      transition: transform 0.65s var(--ease-silk);
+      pointer-events: none;
+    }
+
+    .vinyl-tonearm.is-engaged {
+      transform: rotate(2deg);
+    }
+
+    .now-playing-meta {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .track-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--pearl);
+    }
+
+    .track-artist {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-top: 4px;
+    }
+
+    .track-liner {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--pearl-muted);
+      margin-top: 10px;
+      max-width: 40ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Minimal audio scrubber */
+    .audio-scrub-wrap {
+      max-width: 420px;
+      margin: 0 auto 20px;
+    }
+
+    .audio-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--pearl-faint);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+
+    input[type='range'].editorial-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 20px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type='range'].editorial-range::-webkit-slider-runnable-track {
+      height: 1px;
+      background: rgba(232, 210, 174, 0.36);
+    }
+
+    input[type='range'].editorial-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose-gold-soft);
+      margin-top: -4.5px;
+    }
+
+    input[type='range'].editorial-range::-moz-range-track {
+      height: 1px;
+      background: rgba(232, 210, 174, 0.36);
+    }
+
+    input[type='range'].editorial-range::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border: none;
+      border-radius: 50%;
+      background: var(--rose-gold-soft);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+
+    .ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-gold-soft);
+      font-size: 1rem;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      opacity: 0.78;
+    }
+
+    .ctrl-btn:active {
+      transform: scale3d(0.92, 0.92, 1);
+    }
+
+    .ctrl-btn--main {
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(232, 210, 174, 0.55);
+      color: var(--pearl);
+      font-size: 1.15rem;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 190px;
+      margin: 0 auto 30px;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pearl-faint);
+    }
+
+    .track-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .track-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      transition: background-color 0.2s ease;
+    }
+
+    .track-row.is-active {
+      background-color: rgba(217, 180, 150, 0.06);
+    }
+
+    .track-row-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--rose-gold);
+      min-width: 24px;
+    }
+
+    .track-row-info {
+      flex: 1;
+    }
+
+    .track-row-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--pearl);
+    }
+
+    .track-row-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--pearl-faint);
+    }
+
+    .track-row-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    /* ==========================================================================
+       8. CHAPTER 03 — MOMENTS & STORY ARCHIVE
+       ========================================================================== */
+    .story-print {
+      max-width: 390px;
+      margin: 0 auto 24px;
+      background: var(--linen);
+      padding: 12px 12px 22px;
+      color: var(--ink);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    .story-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #2B1318;
+      overflow: hidden;
+    }
+
+    .story-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.35s ease;
+    }
+
+    .story-photo-wrap img.is-fading {
+      opacity: 0.15;
+    }
+
+    .story-caption-area {
+      padding: 14px 4px 0;
+    }
+
+    .story-date {
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .story-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .story-note {
+      font-family: var(--font-hand);
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: #4D2830;
+      margin-top: 6px;
+    }
+
+    .story-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .editorial-text-btn {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold-soft);
+      padding: 8px 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .editorial-text-btn:hover {
+      border-bottom-color: var(--rose-gold);
+    }
+
+    .story-counter {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--pearl-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .timeline-entry {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      transition: background-color 0.2s ease;
+    }
+
+    .timeline-entry.is-active {
+      background-color: rgba(217, 180, 150, 0.06);
+    }
+
+    .timeline-roman {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--rose-gold);
+      min-width: 24px;
+    }
+
+    .timeline-body {
+      flex: 1;
+    }
+
+    .timeline-entry-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--pearl);
+    }
+
+    .timeline-entry-date {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pearl-faint);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       9. CHAPTER 04 — KEEPSAKE FLIP DECK & SCRATCH-OFF DATE VOUCHERS
+       ========================================================================== */
+    .subchapter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+
+    .subchapter-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 400;
+      color: var(--pearl);
+    }
+
+    .subchapter-title em {
+      font-style: italic;
+      color: var(--rose-gold-soft);
+    }
+
+    .subchapter-meta {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--rose-gold);
+    }
+
+    /* 3D Linen Flip Card */
+    .flip-perspective {
+      perspective: 1100px;
+      max-width: 390px;
+      margin: 0 auto 20px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 245px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-silk);
+      cursor: pointer;
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, #431220 0%, #240910 100%);
+      border: 1px solid rgba(232, 210, 174, 0.34);
+      outline: 1px solid rgba(232, 210, 174, 0.14);
+      outline-offset: -9px;
+      color: var(--pearl);
+    }
+
+    .flip-back {
+      background: var(--linen);
+      border: 1px solid #D5C0A9;
+      outline: 1px solid rgba(104, 68, 75, 0.2);
+      outline-offset: -9px;
+      color: var(--ink);
+      transform: rotateY(180deg);
+    }
+
+    .flip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .flip-front .flip-top { color: var(--rose-gold); }
+    .flip-back .flip-top { color: var(--ink-soft); }
+
+    .fav-btn {
+      font-size: 1.05rem;
+      color: var(--rose-gold);
+      line-height: 1;
+      padding: 2px 4px;
+    }
+
+    .flip-back .fav-btn {
+      color: var(--velvet-wine);
+    }
+
+    .flip-main-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 4.6vw, 1.48rem);
+      line-height: 1.38;
+      font-weight: 400;
+    }
+
+    .flip-back .flip-main-text {
+      font-family: var(--font-hand);
+      font-size: clamp(1.5rem, 5.2vw, 1.85rem);
+      line-height: 1.25;
+      color: #3E1821;
+    }
+
+    .flip-hint {
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .deck-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+
+    .deck-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(232, 210, 174, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .deck-dot.is-active {
+      background: var(--rose-gold-soft);
+      transform: scale3d(1.3, 1.3, 1);
+    }
+
+    /* Scratch-Off Date Vouchers */
+    .voucher-tabs {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .voucher-tab {
+      padding: 8px 2px 10px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pearl-faint);
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .voucher-tab.is-active {
+      color: var(--rose-gold-soft);
+      border-bottom-color: var(--rose-gold-soft);
+    }
+
+    .voucher-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 178px;
+      background: var(--linen);
+      color: var(--ink);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      outline: 1px dashed rgba(86, 23, 38, 0.34);
+      outline-offset: -9px;
+      user-select: none;
+    }
+
+    .voucher-code {
+      font-size: 0.62rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .voucher-title {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .voucher-desc {
+      font-size: 0.85rem;
+      color: #4F2D34;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .voucher-note {
+      font-family: var(--font-hand);
+      font-size: 1.18rem;
+      color: var(--velvet-wine);
+      margin-top: 8px;
+    }
+
+    #voucher-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.45s ease;
+    }
+
+    #voucher-canvas.is-cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .voucher-actions {
+      max-width: 440px;
+      margin: 12px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       10. CHAPTER 05 — SEALED ENVELOPES & WISH JOURNAL
+       ========================================================================== */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 440px) {
+      .envelopes-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    .envelope-btn {
+      position: relative;
+      padding: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.25s var(--ease-silk);
+    }
+
+    .envelope-btn:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(160deg, #EFE2D4, #DFCCB7);
+      border: 1px solid rgba(104, 68, 75, 0.22);
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Folded top flap */
+    .envelope-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #E2CEB8 0%, #D4BC9F 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      opacity: 0.96;
+    }
+
+    /* Bottom inner seam lines */
+    .envelope-body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(86, 23, 38, 0.08), transparent);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9E2D45, #571222);
+      border: 1px solid rgba(238, 213, 191, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--rose-gold-soft);
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-caption {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--pearl);
+    }
+
+    .envelope-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-top: -6px;
+    }
+
+    /* Handwritten Wish Journal */
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .wish-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(232, 210, 174, 0.38);
+      padding: 10px 2px 12px;
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--rose-gold-soft);
+      resize: none;
+      min-height: 62px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(246, 236, 232, 0.35);
+    }
+
+    .wish-input:focus {
+      border-bottom-color: var(--rose-gold-soft);
+    }
+
+    .wish-submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wish-submit-btn {
+      padding: 10px 22px;
+      border: 1px solid rgba(232, 210, 174, 0.5);
+      color: var(--pearl);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wish-submit-btn:hover {
+      background-color: var(--rose-gold-soft);
+      color: var(--ink);
+    }
+
+    .wish-archive-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .wish-empty {
+      padding: 18px 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--pearl-faint);
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 2px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .wish-item-text {
+      font-family: var(--font-hand);
+      font-size: 1.42rem;
+      line-height: 1.25;
+      color: var(--pearl);
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .wish-item-date {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      white-space: nowrap;
+    }
+
+    .wish-del-btn {
+      color: var(--pearl-faint);
+      font-size: 0.9rem;
+      padding: 2px 6px;
+    }
+
+    .wish-del-btn:hover {
+      color: #E99DA6;
+    }
+
+    /* Editorial Footer */
+    .editorial-footer {
+      text-align: center;
+      padding: 40px 24px 64px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .footer-sign {
+      font-family: var(--font-hand);
+      font-size: 2.15rem;
+      color: var(--rose-gold-soft);
+      line-height: 1.1;
+    }
+
+    .footer-meta {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--pearl-faint);
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       11. LETTER MODAL & TOAST
+       ========================================================================== */
+    .letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: rgba(14, 5, 8, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .letter-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: var(--linen);
+      color: var(--ink);
+      padding: 36px 28px 30px;
+      outline: 1px solid rgba(104, 68, 75, 0.22);
+      outline-offset: -10px;
+      transform: translate3d(0, 14px, 0);
+      transition: transform 0.35s var(--ease-silk);
+    }
+
+    .letter-modal.is-open .letter-sheet {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      padding: 4px 8px;
+    }
+
+    .letter-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--velvet-wine);
+      margin-bottom: 8px;
+    }
+
+    .letter-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .letter-body {
+      font-size: 0.94rem;
+      line-height: 1.78;
+      color: #3D1F26;
+      white-space: pre-line;
+    }
+
+    .letter-sign {
+      font-family: var(--font-hand);
+      font-size: 1.85rem;
+      color: var(--velvet-wine);
+      margin-top: 22px;
+      text-align: right;
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate3d(-50%, 16px, 0);
+      padding: 10px 20px;
+      background: #270C13;
+      border: 1px solid rgba(232, 210, 174, 0.36);
+      color: var(--rose-gold-soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 140;
+      white-space: nowrap;
+      transition: opacity 0.28s ease, transform 0.28s var(--ease-silk);
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* Smooth scroll reveal for inner blocks */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="curtain-locked">
+
+  <!-- Optional Local Audio Track 1 (automatically falls back to Web Audio if absent) -->
+  <audio id="local-audio" src="music/christmas.mp3" preload="metadata" loop></audio>
+
+  <!-- Single Unified GPU Ambient Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       VELVET CURTAIN OPENING & SECRET PIN LOCK (PIN: 1111)
+       ======================================================================== -->
+  <div id="curtain-stage" role="dialog" aria-modal="true" aria-labelledby="pin-brand-heading">
+    <div class="curtain-stage-flare" aria-hidden="true"></div>
+    <div class="curtain-panel left" aria-hidden="true">
+      <span class="curtain-trim"></span>
+      <span class="curtain-tassel"></span>
+    </div>
+    <div class="curtain-panel right" aria-hidden="true">
+      <span class="curtain-trim"></span>
+      <span class="curtain-tassel"></span>
+    </div>
+    <div class="curtain-seam-glow" aria-hidden="true"></div>
+    <div class="curtain-valance" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="valanceVelvet" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#140408" />
+            <stop offset="52%" stop-color="#3E111E" />
+            <stop offset="100%" stop-color="#220810" />
+          </linearGradient>
+          <linearGradient id="valanceTrim" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B98E71" stop-opacity="0.35" />
+            <stop offset="28%" stop-color="#F1D9C1" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#D9B496" stop-opacity="0.88" />
+            <stop offset="72%" stop-color="#F1D9C1" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#B98E71" stop-opacity="0.35" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 0 H1200 V48 C1085 110, 915 110, 800 52 C685 116, 515 116, 400 52 C285 110, 115 110, 0 48 Z"
+          fill="url(#valanceVelvet)"
+        />
+        <path
+          d="M0 48 C115 110, 285 110, 400 52 C515 116, 685 116, 800 52 C915 110, 1085 110, 1200 48"
+          stroke="url(#valanceTrim)"
+          stroke-width="2"
+        />
+        <path
+          d="M40 0 C120 72, 280 72, 360 0 M430 0 C515 76, 685 76, 770 0 M840 0 C920 72, 1080 72, 1160 0"
+          stroke="rgba(0,0,0,0.28)"
+          stroke-width="14"
+        />
+      </svg>
+    </div>
+
+    <div id="pin-overlay" class="pin-overlay">
+      <p class="pin-issue">Private Keepsake • No. 25</p>
+      <h1 id="pin-brand-heading" class="pin-brand">Velvet <em>Noël</em></h1>
+      <p class="pin-subtitle">Masukkan 4 digit kode rahasia untuk membuka tirai.</p>
+
+      <div id="pin-diamonds" class="pin-diamonds" aria-label="Indikator PIN">
+        <span class="pin-diamond"></span>
+        <span class="pin-diamond"></span>
+        <span class="pin-diamond"></span>
+        <span class="pin-diamond"></span>
+      </div>
+
+      <p id="pin-status" class="pin-status" role="alert" aria-live="polite"></p>
+
+      <div id="pin-keypad" class="pin-keypad" role="group" aria-label="Tombol angka PIN">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key--ghost" data-action="clear" aria-label="Hapus semua digit">Hapus</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key--ghost" data-action="back" aria-label="Hapus digit terakhir">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MINIMAL TOP EDITORIAL BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <span class="topbar-brand">Velvet <em>Noël</em></span>
+    <div class="topbar-actions">
+      <button type="button" id="music-btn" class="topbar-btn" aria-label="Putar atau jeda musik">
+        <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="music-state-label">Play</span>
+      </button>
+      <button type="button" id="relock-btn" class="topbar-btn" aria-label="Tutup tirai kembali">Lock</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTINUOUS VERTICAL EDITORIAL STAGE
+       ======================================================================== -->
+  <main class="app-stage">
+
+    <!-- CHAPTER 01: COVER & LIVE LOVE COUNTER -->
+    <section id="panel-cover" class="chapter-panel" aria-labelledby="cover-heading">
+      <div class="cover-issue">December Edition • 25</div>
+
+      <h2 id="cover-heading" class="cover-headline">
+        Velvet
+        <em>Noël</em>
+      </h2>
+
+      <p class="cover-dedication">for <span id="cover-partner-name">My Love</span></p>
+      <p class="cover-note">
+        Sebuah catatan kecil berwarna maroon hangat—disusun pelan untuk menemani malam Natalmu dari atas hingga baris paling akhir.
+      </p>
+
+      <div class="love-counter" aria-label="Waktu bersama">
+        <div class="counter-unit">
+          <div id="cnt-days" class="counter-num">0</div>
+          <div class="counter-label">Hari</div>
+        </div>
+        <div class="counter-unit">
+          <div id="cnt-hours" class="counter-num">00</div>
+          <div class="counter-label">Jam</div>
+        </div>
+        <div class="counter-unit">
+          <div id="cnt-mins" class="counter-num">00</div>
+          <div class="counter-label">Menit</div>
+        </div>
+        <div class="counter-unit">
+          <div id="cnt-secs" class="counter-num">00</div>
+          <div class="counter-label">Detik</div>
+        </div>
+      </div>
+
+      <nav class="contents-list" aria-label="Daftar isi">
+        <button type="button" class="contents-link" data-jump="#panel-mixtape">
+          <span class="contents-num">01</span>
+          <span class="contents-body">
+            <span class="contents-title">Midnight Vinyl Mixtape</span>
+            <span class="contents-sub">Tiga melodi hangat untuk dibaca pelan</span>
+          </span>
+          <span class="contents-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="contents-link" data-jump="#panel-timeline">
+          <span class="contents-num">02</span>
+          <span class="contents-body">
+            <span class="contents-title">Moments &amp; Story</span>
+            <span class="contents-sub">Empat potongan kenangan yang tak pernah pudar</span>
+          </span>
+          <span class="contents-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="contents-link" data-jump="#panel-wishes">
+          <span class="contents-num">03</span>
+          <span class="contents-body">
+            <span class="contents-title">Sealed Promises</span>
+            <span class="contents-sub">Amplop terbuka saat rindu dan catatan harapan</span>
+          </span>
+          <span class="contents-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+
+      <p class="scroll-cue" aria-hidden="true">Gulir ke bawah untuk membaca <span>↓</span></p>
+    </section>
+
+    <!-- CHAPTER 02: VINYL RECORD PLAYER & 3-TRACK MIXTAPE -->
+    <section id="panel-mixtape" class="chapter-panel" aria-labelledby="mixtape-heading">
+      <p class="chapter-kicker">Side A • Soundscape</p>
+      <h2 id="mixtape-heading" class="chapter-title">Midnight <em>Mixtape</em></h2>
+      <p class="chapter-desc">Pilih lagu pengiring sebelum melanjutkan cerita. Putar pelan di kamar yang temaram.</p>
+
+      <div class="turntable-wrap">
+        <div id="vinyl-disc" class="vinyl-disc">
+          <div class="vinyl-sheen" aria-hidden="true"></div>
+          <div class="vinyl-label">
+            <span class="vinyl-label-text">Velvet<br />Noël</span>
+            <span class="vinyl-spindle"></span>
+          </div>
+        </div>
+        <!-- Minimalist Tonearm SVG -->
+        <svg id="vinyl-tonearm" class="vinyl-tonearm" viewBox="0 0 72 120" fill="none" aria-hidden="true">
+          <circle cx="54" cy="14" r="9" fill="#2A0F16" stroke="#D9B496" stroke-width="1.5" />
+          <path d="M54 14 L46 72 L24 106" stroke="#E8D2AE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="17" y="102" width="12" height="10" rx="1.5" transform="rotate(32 23 107)" fill="#D9B496" />
+        </svg>
+      </div>
+
+      <div class="now-playing-meta">
+        <h3 id="track-title" class="track-title">Christmas Eve Slow Dance</h3>
+        <p id="track-artist" class="track-artist">Track 01 • Holiday Keepsake</p>
+        <p id="track-liner" class="track-liner">“Putar lagu ini saat kamu sedang ingin merasa dipeluk dari jauh.”</p>
+      </div>
+
+      <div class="audio-scrub-wrap">
+        <input id="audio-seek" class="editorial-range" type="range" min="0" max="100" value="0" aria-label="Posisi lagu" />
+        <div class="audio-times">
+          <span id="audio-current">0:00</span>
+          <span id="audio-duration">1:30</span>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" id="vinyl-prev" class="ctrl-btn" aria-label="Lagu sebelumnya">←</button>
+        <button type="button" id="vinyl-play" class="ctrl-btn ctrl-btn--main" aria-label="Putar atau jeda">▶</button>
+        <button type="button" id="vinyl-next" class="ctrl-btn" aria-label="Lagu berikutnya">→</button>
+      </div>
+
+      <div class="volume-row">
+        <span>Vol</span>
+        <input id="audio-volume" class="editorial-range" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="Volume suara" />
+      </div>
+
+      <div id="track-list" class="track-list" role="list"></div>
+    </section>
+
+    <!-- CHAPTER 03: MOMENTS & STORY TIMELINE -->
+    <section id="panel-timeline" class="chapter-panel" aria-labelledby="timeline-heading">
+      <p class="chapter-kicker">Chapter Archive</p>
+      <h2 id="timeline-heading" class="chapter-title">Moments &amp; <em>Story</em></h2>
+      <p class="chapter-desc">Ketuk tombol panah atau daftar cerita di bawah untuk mengganti potret, lalu gulir lagi ke bawah.</p>
+
+      <article id="story-print" class="story-print">
+        <div class="story-photo-wrap">
+          <img
+            id="story-photo"
+            src="images/photo1.jpg"
+            alt="Potret kenangan Natal"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x800/3A101B/EED5BF?text=Chapter+I%0AOur+First+December';"
+          />
+        </div>
+        <div class="story-caption-area">
+          <p id="story-date" class="story-date">Chapter I</p>
+          <h3 id="story-title" class="story-title">Awal yang Hangat</h3>
+          <p id="story-note" class="story-note">Dari obrolan biasa sampai jadi tempat pulang yang paling tenang.</p>
+        </div>
+      </article>
+
+      <div class="story-nav">
+        <button type="button" id="story-prev" class="editorial-text-btn">← Sebelumnya</button>
+        <span id="story-counter" class="story-counter">01 / 04</span>
+        <button type="button" id="story-next" class="editorial-text-btn">Berikutnya →</button>
+      </div>
+
+      <div id="timeline-list" class="timeline-list" role="list"></div>
+    </section>
+
+    <!-- CHAPTER 04: FLIP CARDS & SCRATCH-OFF DATE VOUCHERS -->
+    <section id="panel-deck" class="chapter-panel" aria-labelledby="deck-heading">
+      <p class="chapter-kicker">Keepsake Edition</p>
+      <h2 id="deck-heading" class="chapter-title">Notes &amp; <em>Vouchers</em></h2>
+      <p class="chapter-desc">Balik kartu untuk membaca alasanku jatuh cinta, lalu gosok lapisan rose-gold untuk membuka kupon kencan.</p>
+
+      <div class="subchapter-head">
+        <h3 class="subchapter-title">Reasons I <em>Choose You</em></h3>
+        <span id="card-counter" class="subchapter-meta">01 / 06</span>
+      </div>
+
+      <div class="flip-perspective">
+        <div id="flip-card-inner" class="flip-card-inner" role="button" tabindex="0" aria-label="Ketuk untuk membalik kartu">
+          <div class="flip-face flip-front">
+            <div class="flip-top">
+              <span id="card-front-num">Note 01</span>
+              <button type="button" id="card-fav-front" class="fav-btn" aria-label="Simpan favorit">♡</button>
+            </div>
+            <p id="card-front-text" class="flip-main-text">Caramu membuat hari yang paling berat terasa ringan.</p>
+            <span class="flip-hint">Ketuk untuk membalik</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top">
+              <span id="card-back-num">Side B</span>
+              <button type="button" id="card-fav-back" class="fav-btn" aria-label="Simpan favorit">♡</button>
+            </div>
+            <p id="card-back-text" class="flip-main-text">Bahkan sebelum kamu bicara banyak, kehadiranmu saja sudah cukup menenangkan.</p>
+            <span class="flip-hint">Ketuk untuk kembali</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button type="button" id="card-prev" class="editorial-text-btn">← Prev</button>
+        <button type="button" id="card-shuffle" class="editorial-text-btn">Acak</button>
+        <button type="button" id="card-next" class="editorial-text-btn">Next →</button>
+      </div>
+      <div id="card-dots" class="deck-dots" aria-hidden="true"></div>
+
+      <div class="subchapter-head">
+        <h3 class="subchapter-title">Date <em>Vouchers</em></h3>
+        <span class="subchapter-meta">Scratch-Off</span>
+      </div>
+
+      <div id="voucher-tabs" class="voucher-tabs" role="tablist"></div>
+
+      <div id="voucher-stage" class="voucher-stage">
+        <p id="voucher-code" class="voucher-code">Kupon I • Berlaku Kapan Saja</p>
+        <h4 id="voucher-title" class="voucher-title">Dinner &amp; Midnight Walk</h4>
+        <p id="voucher-desc" class="voucher-desc">Satu malam penuh tanpa terburu-buru, bebas pilih menu makan malam favoritmu.</p>
+        <p id="voucher-note" class="voucher-note">Valid selamanya, tanpa masa kedaluwarsa.</p>
+        <canvas id="voucher-canvas" aria-label="Area gosok kupon kencan"></canvas>
+      </div>
+
+      <div class="voucher-actions">
+        <button type="button" id="voucher-reveal-btn" class="editorial-text-btn">Buka langsung</button>
+        <button type="button" id="voucher-reset-btn" class="editorial-text-btn">Tutup ulang</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: OPEN WHEN ENVELOPES & WISH JOURNAL -->
+    <section id="panel-wishes" class="chapter-panel" aria-labelledby="wishes-heading">
+      <p class="chapter-kicker">Sealed Promises</p>
+      <h2 id="wishes-heading" class="chapter-title">Letters &amp; <em>Wishes</em></h2>
+      <p class="chapter-desc">Buka amplop bersegel lilin saat kamu membutuhkannya, dan titipkan satu harapan baru untuk tahun depan.</p>
+
+      <div id="envelopes-grid" class="envelopes-grid"></div>
+
+      <div class="subchapter-head">
+        <h3 class="subchapter-title">Wish <em>Journal</em></h3>
+        <span class="subchapter-meta">Tersimpan</span>
+      </div>
+
+      <form id="wish-form" class="wish-form" autocomplete="off">
+        <textarea
+          id="wish-input"
+          class="wish-input"
+          maxlength="180"
+          placeholder="Tulis satu harapan Natal untuk kita..."
+          aria-label="Tulis harapan Natal"
+        ></textarea>
+        <div class="wish-submit-row">
+          <span style="font-size: 0.72rem; color: var(--pearl-faint);">Tersimpan otomatis di perangkat ini.</span>
+          <button type="submit" class="wish-submit-btn">Lepaskan Harapan</button>
+        </div>
+      </form>
+
+      <div id="wish-archive-list" class="wish-archive-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="editorial-footer">
+    <p id="footer-sign" class="footer-sign">Always Yours</p>
+    <p class="footer-meta">Velvet Noël • A Digital Christmas Keepsake</p>
+  </footer>
+
+  <!-- Subtle 2px bottom reading progress rail -->
+  <div class="reading-rail" aria-hidden="true">
+    <div id="reading-fill" class="reading-fill"></div>
+  </div>
+
+  <!-- MODAL: OPEN WHEN LETTER -->
+  <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+    <div class="letter-sheet">
+      <button type="button" id="letter-modal-close" class="letter-close" aria-label="Tutup surat">✕</button>
+      <p id="letter-modal-tag" class="letter-tag">Sealed Letter I</p>
+      <h3 id="letter-modal-title" class="letter-title">Saat Kamu Merasa Rindu</h3>
+      <div id="letter-modal-body" class="letter-body"></div>
+      <p id="letter-modal-sign" class="letter-sign">— Always Yours</p>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Feedback (No alert()) -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — CLEAN, RESILIENT & 60-120FPS SMOOTH
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ======================================================================
+         CONFIG — MUDAH DIEDIT SESUAI CERITA KALIAN
+         ====================================================================== */
+      const CONFIG = {
+        secretPin: '1111',
+        partnerName: 'My Love',
+        senderName: 'Always Yours',
+        // Format tanggal jadian: YYYY-MM-DDTHH:mm:ss
+        relationshipStartDate: '2024-02-14T00:00:00',
+        tracks: [
+          {
+            title: 'Christmas Eve Slow Dance',
+            artist: 'Track 01 • Holiday Keepsake',
+            liner: '“Putar lagu ini saat kamu sedang ingin merasa dipeluk dari jauh.”',
+            durationSec: 90,
+            src: 'music/christmas.mp3',
+            motif: 'warm'
+          },
+          {
+            title: 'Silent Candlelight Waltz',
+            artist: 'Track 02 • Music Box Edit',
+            liner: '“Untuk malam tenang saat dunia mulai sunyi dan hanya ada kita.”',
+            durationSec: 75,
+            src: null,
+            motif: 'silent'
+          },
+          {
+            title: 'Velvet Winter Starlight',
+            artist: 'Track 03 • Soft Celesta',
+            liner: '“Semoga tahun depan pun, tawa kecilmu masih jadi lagu favoritku.”',
+            durationSec: 80,
+            src: null,
+            motif: 'joy'
+          }
+        ],
+        stories: [
+          {
+            roman: 'I',
+            date: 'Awal Cerita',
+            title: 'Awal yang Hangat',
+            note: 'Dari obrolan biasa sampai akhirnya kamu jadi tempat pulang paling tenang.',
+            src: 'images/photo1.jpg',
+            fallback: 'https://placehold.co/640x800/3A101B/EED5BF?text=Chapter+I%0AAwal+yang+Hangat'
+          },
+          {
+            roman: 'II',
+            date: 'Momen Favorit',
+            title: 'Tawa di Sore Hujan',
+            note: 'Hal-hal sederhana selalu terasa lebih indah kalau dilewati berdua.',
+            src: 'images/photo2.jpg',
+            fallback: 'https://placehold.co/640x800/561726/F6ECE8?text=Chapter+II%0ATawa+di+Sore+Hujan'
+          },
+          {
+            roman: 'III',
+            date: 'Cahaya Malam',
+            title: 'Di Bawah Lampu Kota',
+            note: 'Di antara ramainya lampu Natal, mataku tetap paling senang mencari senyummu.',
+            src: 'images/photo3.jpg',
+            fallback: 'https://placehold.co/640x800/2A0F16/D9B496?text=Chapter+III%0ADi+Bawah+Lampu+Kota'
+          },
+          {
+            roman: 'IV',
+            date: 'Desember Ini',
+            title: 'Dan Selalu Kamu',
+            note: 'Natal ini, dan Desember-Desember berikutnya, aku masih ingin berdiri di sebelahmu.',
+            src: 'images/photo4.jpg',
+            fallback: 'https://placehold.co/640x800/46111D/E8D2AE?text=Chapter+IV%0ADan+Selalu+Kamu'
+          }
+        ],
+        reasons: [
+          {
+            front: 'Caramu membuat hari yang paling berat terasa ringan.',
+            back: 'Bahkan sebelum kamu bicara banyak, kehadiranmu saja sudah cukup menenangkan.'
+          },
+          {
+            front: 'Perhatian kecil yang sering tidak kamu sadari.',
+            back: 'Mulai dari mengingatkan makan sampai menanyakan kabarku saat aku lelah.'
+          },
+          {
+            front: 'Tawamu yang selalu menular di saat yang tepat.',
+            back: 'Tidak ada suara lain yang lebih cepat mengembalikan semangatku selain tawamu.'
+          },
+          {
+            front: 'Kesabaranmu ketika aku sedang banyak pikiran.',
+            back: 'Terima kasih sudah selalu memilih mendengar dengan hati yang lembut.'
+          },
+          {
+            front: 'Cara kamu melihat kebaikan dalam hal sederhana.',
+            back: 'Bersamamu, segelas cokelat hangat dan obrolan larut malam terasa mewah.'
+          },
+          {
+            front: 'Karena bersamamu, aku bebas menjadi diriku sendiri.',
+            back: 'Tanpa pura-pura, tanpa terburu-buru—hanya kita dan rasa aman.'
+          }
+        ],
+        vouchers: [
+          {
+            tab: 'Kupon I',
+            code: 'Kupon I • Berlaku Kapan Saja',
+            title: 'Dinner & Midnight Walk',
+            desc: 'Satu malam penuh tanpa terburu-buru, bebas pilih menu makan malam favoritmu dan jalan santai berdua.',
+            note: 'Valid selamanya, tanpa syarat.'
+          },
+          {
+            tab: 'Kupon II',
+            code: 'Kupon II • Edisi Akhir Pekan',
+            title: 'Movie Marathon & Snacks',
+            desc: 'Kamu pegang kendali penuh atas daftar film, camilan manis, dan bantal paling empuk sepanjang malam.',
+            note: 'Bebas protes untuk pilihan genre.'
+          },
+          {
+            tab: 'Kupon III',
+            code: 'Kupon III • Darurat Rindu',
+            title: 'Pelukan Tanpa Batas Waktu',
+            desc: 'Bisa ditukar kapan saja saat harimu terasa terlalu riuh—dijamin hangat dan penuh ketenangan.',
+            note: 'Dapat digunakan berkali-kali.'
+          }
+        ],
+        envelopes: [
+          {
+            roman: 'I',
+            title: 'Saat Rindu',
+            sub: 'Open when missing me',
+            heading: 'Buka Saat Kamu Sedang Rindu',
+            body:
+              'Tarik napas pelan dulu, ya.\n\n' +
+              'Kalau hari ini jarak terasa sedikit menyebalkan, ingat bahwa kita masih menatap langit Desember yang sama. Setiap menit yang lewat cuma membawa kita lebih dekat ke pertemuan berikutnya.\n\n' +
+              'Kirim pesan singkat saja kalau kamu sedang butuh ditemani. Aku selalu siap mendengar ceritamu.'
+          },
+          {
+            roman: 'II',
+            title: 'Saat Lelah',
+            sub: 'Open after a long day',
+            heading: 'Buka Saat Harimu Terasa Berat',
+            body:
+              'Kamu sudah berjuang hebat hari ini—lebih hebat daripada yang mungkin kamu sadari.\n\n' +
+              'Tidak semua hal harus selesai malam ini. Istirahatlah sebentar, minum air hangat, dan lepaskan beban yang tak perlu kamu bawa ke dalam mimpi.\n\n' +
+              'Aku bangga sekali padamu, selalu.'
+          },
+          {
+            roman: 'III',
+            title: 'Malam Natal',
+            sub: 'Open on Christmas Eve',
+            heading: 'Selamat Natal, Sayangku',
+            body:
+              'Di antara semua doa yang aku bisikkan menjelang akhir tahun, namamu selalu ada di urutan paling awal.\n\n' +
+              'Terima kasih sudah hadir sebagai rumah paling hangat di musim yang dingin ini. Semoga tahun depan membawa lebih banyak tawa, kesehatan, dan langkah panjang yang kita tempuh bergandengan tangan.'
+          }
+        ]
+      };
+
+      /* ======================================================================
+         SAFE UTILITIES (STORAGE, VIBRATION, TOAST)
+         ====================================================================== */
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage restrictions inside private/sandbox previews
+        }
+      }
+
+      function softVibrate(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (err) {
+          // Safe noop
+        }
+      }
+
+      const toastBanner = document.getElementById('toast-banner');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastBanner) return;
+        toastBanner.textContent = msg;
+        toastBanner.classList.add('is-shown');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('is-shown');
+        }, 2300);
+      }
+
+      // Apply personalized names
+      const partnerNameEl = document.getElementById('cover-partner-name');
+      const footerSignEl = document.getElementById('footer-sign');
+      const modalSignEl = document.getElementById('letter-modal-sign');
+      if (partnerNameEl) partnerNameEl.textContent = CONFIG.partnerName;
+      if (footerSignEl) footerSignEl.textContent = CONFIG.senderName;
+      if (modalSignEl) modalSignEl.textContent = `— ${CONFIG.senderName}`;
+
+      /* ======================================================================
+         1. UNIFIED AMBIENT CANVAS (SPRITE-CACHED DUST, SPARKLES & LANTERNS)
+         ====================================================================== */
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d', { alpha: true }) : null;
+      let dustSprites = [];
+      let dustList = [];
+      let burstList = [];
+      let lanternList = [];
+      let lastCW = 0;
+      let lastCH = 0;
+      let ambientRafId = null;
+      let lastAmbientTime = 0;
+      let resizeDebounce = null;
+
+      function buildDustSprites() {
+        const tints = [
+          'rgba(246, 236, 232, 0.55)',
+          'rgba(238, 213, 191, 0.65)',
+          'rgba(217, 180, 150, 0.5)'
+        ];
+        dustSprites = tints.map((color) => {
+          const c = document.createElement('canvas');
+          c.width = 16;
+          c.height = 16;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(8, 8, 0.4, 8, 8, 8);
+          g.addColorStop(0, color);
+          g.addColorStop(0.55, color.replace(/[\d.]+\)$/, '0.22)'));
+          g.addColorStop(1, 'rgba(217, 180, 150, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 16, 16);
+          return c;
+        });
+      }
+
+      function seedDust() {
+        if (!ambientCanvas) return;
+        const count = window.innerWidth < 640 ? 22 : 38;
+        dustList = [];
+        for (let i = 0; i < count; i++) {
+          dustList.push({
+            x: Math.random() * ambientCanvas.width,
+            y: Math.random() * ambientCanvas.height,
+            size: 5 + Math.random() * 8,
+            vy: 0.25 + Math.random() * 0.45,
+            vx: (Math.random() - 0.5) * 0.2,
+            phase: Math.random() * Math.PI * 2,
+            spriteIdx: i % 3
+          });
+        }
+      }
+
+      function resizeAmbient(force) {
+        if (!ambientCanvas) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (!force && Math.abs(w - lastCW) < 20 && Math.abs(h - lastCH) < 120) return;
+        const widthChanged = Math.abs(w - lastCW) >= 20;
+        lastCW = w;
+        lastCH = h;
+        ambientCanvas.width = w;
+        ambientCanvas.height = h;
+        if (force || widthChanged) seedDust();
+      }
+
+      function spawnSparkles(count, originYRatio) {
+        if (!ambientCanvas) return;
+        const colors = ['#EED5BF', '#D9B496', '#F6ECE8', '#A63A52'];
+        const scaled = window.innerWidth < 640 ? Math.round(count * 0.72) : count;
+        const ox = ambientCanvas.width * 0.5;
+        const oy = ambientCanvas.height * (originYRatio || 0.45);
+        for (let i = 0; i < scaled; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.6 + Math.random() * 5.2;
+          burstList.push({
+            x: ox + (Math.random() - 0.5) * 80,
+            y: oy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            r: 2 + Math.random() * 2.5,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function spawnWishLantern() {
+        if (!ambientCanvas) return;
+        for (let i = 0; i < 6; i++) {
+          lanternList.push({
+            x: ambientCanvas.width * (0.2 + Math.random() * 0.6),
+            y: ambientCanvas.height * 0.78,
+            size: 14 + Math.random() * 14,
+            vy: 0.75 + Math.random() * 0.6,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.95
+          });
+        }
+      }
+
+      // Silky vertical bokeh cascade shimmering through the parting curtain seam
+      function spawnSeamCascade(count) {
+        if (!ambientCanvas) return;
+        const scaled = window.innerWidth < 640 ? Math.round(count * 0.72) : count;
+        const cx = ambientCanvas.width * 0.5;
+        const h = ambientCanvas.height;
+        for (let i = 0; i < scaled; i++) {
+          const side = i % 2 === 0 ? 1 : -1;
+          burstList.push({
+            x: cx + (Math.random() - 0.5) * 26,
+            y: h * (0.1 + Math.random() * 0.78),
+            vx: side * (0.6 + Math.random() * 3.1),
+            vy: -0.55 - Math.random() * 1.45,
+            r: 2.2 + Math.random() * 2.8,
+            alpha: 0.95,
+            color: '#F3DAC2',
+            sprite: i % 3,
+            twinkle: true,
+            phase: Math.random() * Math.PI * 2,
+            drag: 0.988,
+            gravity: 0.045,
+            decay: 0.011 + Math.random() * 0.006
+          });
+        }
+      }
+
+      function renderAmbient(now) {
+        if (document.hidden || !ambientCtx) {
+          ambientRafId = null;
+          return;
+        }
+        const dt = lastAmbientTime ? Math.min((now - lastAmbientTime) / 16.667, 2.2) : 1;
+        lastAmbientTime = now;
+        const w = ambientCanvas.width;
+        const h = ambientCanvas.height;
+
+        ambientCtx.clearRect(0, 0, w, h);
+
+        // Ambient falling velvet dust / snow
+        for (let i = 0; i < dustList.length; i++) {
+          const p = dustList[i];
+          p.phase += 0.012 * dt;
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(p.phase) * 0.18) * dt;
+          if (p.y > h + 10) {
+            p.y = -p.size;
+            p.x = Math.random() * w;
+          }
+          if (p.x > w + 10) p.x = -p.size;
+          else if (p.x < -10) p.x = w + 10;
+          ambientCtx.drawImage(dustSprites[p.spriteIdx], p.x, p.y, p.size, p.size);
+        }
+
+        // Sparkle bursts
+        for (let i = burstList.length - 1; i >= 0; i--) {
+          const b = burstList[i];
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vy += (b.gravity !== undefined ? b.gravity : 0.12) * dt;
+          b.vx *= b.drag !== undefined ? b.drag : 0.985;
+          b.alpha -= (b.decay !== undefined ? b.decay : 0.016) * dt;
+          if (b.alpha <= 0) {
+            burstList.splice(i, 1);
+            continue;
+          }
+          if (b.twinkle) {
+            ambientCtx.globalAlpha = b.alpha * (0.55 + 0.45 * Math.sin(now * 0.02 + b.phase));
+          } else {
+            ambientCtx.globalAlpha = b.alpha;
+          }
+          if (b.sprite !== undefined) {
+            const sz = b.r * 5;
+            ambientCtx.drawImage(dustSprites[b.sprite], b.x - sz * 0.5, b.y - sz * 0.5, sz, sz);
+          } else {
+            ambientCtx.fillStyle = b.color;
+            ambientCtx.beginPath();
+            ambientCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ambientCtx.fill();
+          }
+        }
+        ambientCtx.globalAlpha = 1;
+
+        // Wish glowing embers/lanterns
+        for (let i = lanternList.length - 1; i >= 0; i--) {
+          const l = lanternList[i];
+          l.phase += 0.025 * dt;
+          l.y -= l.vy * dt;
+          l.x += Math.sin(l.phase) * 0.6 * dt;
+          l.alpha -= 0.0045 * dt;
+          if (l.alpha <= 0 || l.y < -30) {
+            lanternList.splice(i, 1);
+            continue;
+          }
+          ambientCtx.globalAlpha = l.alpha;
+          ambientCtx.drawImage(dustSprites[1], l.x - l.size * 0.5, l.y - l.size * 0.5, l.size, l.size);
+        }
+        ambientCtx.globalAlpha = 1;
+
+        ambientRafId = requestAnimationFrame(renderAmbient);
+      }
+
+      if (ambientCtx) {
+        buildDustSprites();
+        resizeAmbient(true);
+        ambientRafId = requestAnimationFrame(renderAmbient);
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeDebounce);
+          resizeDebounce = setTimeout(() => resizeAmbient(false), 160);
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !ambientRafId) {
+            lastAmbientTime = 0;
+            ambientRafId = requestAnimationFrame(renderAmbient);
+          }
+        });
+      }
+
+      /* ======================================================================
+         2. AUDIO ENGINE — LOCAL MP3 + 3-MELODY WEB AUDIO FALLBACK
+         ====================================================================== */
+      const localAudio = document.getElementById('local-audio');
+      const musicBtn = document.getElementById('music-btn');
+      const musicStateLabel = document.getElementById('music-state-label');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const vinylTonearm = document.getElementById('vinyl-tonearm');
+      const vinylPlay = document.getElementById('vinyl-play');
+      const vinylPrev = document.getElementById('vinyl-prev');
+      const vinylNext = document.getElementById('vinyl-next');
+      const trackTitleEl = document.getElementById('track-title');
+      const trackArtistEl = document.getElementById('track-artist');
+      const trackLinerEl = document.getElementById('track-liner');
+      const trackListEl = document.getElementById('track-list');
+      const audioSeek = document.getElementById('audio-seek');
+      const audioCurrentEl = document.getElementById('audio-current');
+      const audioDurationEl = document.getElementById('audio-duration');
+      const audioVolume = document.getElementById('audio-volume');
+
+      const MELODIES = {
+        warm: [
+          392.0, 493.88, 587.33, 493.88, 523.25, 440.0, 392.0, 329.63,
+          392.0, 523.25, 659.25, 587.33, 523.25, 493.88, 440.0, 392.0
+        ],
+        silent: [
+          392.0, 440.0, 392.0, 329.63, 392.0, 440.0, 392.0, 329.63,
+          587.33, 587.33, 493.88, 523.25, 523.25, 392.0
+        ],
+        joy: [
+          523.25, 493.88, 440.0, 392.0, 349.23, 329.63, 293.66, 261.63,
+          392.0, 440.0, 440.0, 493.88, 493.88, 523.25
+        ]
+      };
+
+      let audioCtx = null;
+      let isPlaying = false;
+      let activeTrackIdx = 0;
+      let synthTimer = null;
+      let progressTimer = null;
+      let synthStep = 0;
+      let synthElapsed = 0;
+      let localMp3Failed = false;
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      function playChime(freq, dur) {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const vol = parseFloat(audioVolume ? audioVolume.value : 0.65) * 0.16;
+          if (vol <= 0.001) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const over = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          over.type = 'triangle';
+          over.frequency.setValueAtTime(freq * 2, now);
+          overGain.gain.setValueAtTime(0.14, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.85);
+
+          osc.connect(gain);
+          over.connect(overGain);
+          overGain.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          over.start(now);
+          osc.stop(now + dur + 0.9);
+          over.stop(now + dur + 0.9);
+        } catch (err) {
+          // Silently ignore browser audio restriction
+        }
+      }
+
+      function stopAudioTimers() {
+        if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+        if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+      }
+
+      function isUsingMp3() {
+        return Boolean(CONFIG.tracks[activeTrackIdx].src && !localMp3Failed && localAudio);
+      }
+
+      function syncPlayerUI() {
+        if (musicBtn) musicBtn.classList.toggle('is-playing', isPlaying);
+        if (musicStateLabel) musicStateLabel.textContent = isPlaying ? 'Pause' : 'Play';
+        if (vinylDisc) vinylDisc.classList.toggle('is-spinning', isPlaying);
+        if (vinylTonearm) vinylTonearm.classList.toggle('is-engaged', isPlaying);
+        if (vinylPlay) vinylPlay.textContent = isPlaying ? '❚❚' : '▶';
+
+        const rows = trackListEl ? trackListEl.querySelectorAll('.track-row') : [];
+        rows.forEach((row, idx) => {
+          row.classList.toggle('is-active', idx === activeTrackIdx);
+          const tag = row.querySelector('.track-row-tag');
+          if (tag) tag.textContent = idx === activeTrackIdx ? (isPlaying ? 'Playing' : 'Selected') : '';
+        });
+      }
+
+      function renderTrackList() {
+        if (!trackListEl) return;
+        trackListEl.innerHTML = '';
+        CONFIG.tracks.forEach((t, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'track-row';
+          btn.innerHTML = `
+            <span class="track-row-num">0${idx + 1}</span>
+            <span class="track-row-info">
+              <span class="track-row-title">${t.title}</span>
+              <span class="track-row-sub">${t.artist}</span>
+            </span>
+            <span class="track-row-tag"></span>
+          `;
+          btn.addEventListener('click', () => {
+            loadTrack(idx, true);
+          });
+          trackListEl.appendChild(btn);
+        });
+        syncPlayerUI();
+      }
+
+      function startSynthLoop() {
+        stopAudioTimers();
+        const track = CONFIG.tracks[activeTrackIdx];
+        const seq = MELODIES[track.motif] || MELODIES.warm;
+        playChime(seq[synthStep % seq.length], 0.55);
+        synthStep++;
+
+        synthTimer = setInterval(() => {
+          if (!isPlaying) return;
+          playChime(seq[synthStep % seq.length], 0.55);
+          synthStep++;
+        }, 720);
+
+        progressTimer = setInterval(() => {
+          if (!isPlaying) return;
+          synthElapsed = (synthElapsed + 0.5) % track.durationSec;
+          if (audioSeek) audioSeek.value = String((synthElapsed / track.durationSec) * 100);
+          if (audioCurrentEl) audioCurrentEl.textContent = formatTime(synthElapsed);
+        }, 500);
+      }
+
+      function playCurrentTrack() {
+        isPlaying = true;
+        stopAudioTimers();
+        const vol = parseFloat(audioVolume ? audioVolume.value : 0.65);
+
+        if (isUsingMp3()) {
+          localAudio.volume = vol;
+          const p = localAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              progressTimer = setInterval(() => {
+                if (!localAudio || !localAudio.duration) return;
+                const pct = (localAudio.currentTime / localAudio.duration) * 100;
+                if (audioSeek) audioSeek.value = String(pct);
+                if (audioCurrentEl) audioCurrentEl.textContent = formatTime(localAudio.currentTime);
+                if (audioDurationEl) audioDurationEl.textContent = formatTime(localAudio.duration);
+              }, 400);
+              syncPlayerUI();
+            }).catch(() => {
+              localMp3Failed = true;
+              startSynthLoop();
+              syncPlayerUI();
+            });
+          } else {
+            syncPlayerUI();
+          }
+        } else {
+          if (localAudio && !localAudio.paused) localAudio.pause();
+          startSynthLoop();
+          syncPlayerUI();
+        }
+      }
+
+      function pauseCurrentTrack() {
+        isPlaying = false;
+        stopAudioTimers();
+        if (localAudio && !localAudio.paused) localAudio.pause();
+        syncPlayerUI();
+      }
+
+      function loadTrack(idx, autoPlay) {
+        activeTrackIdx = (idx + CONFIG.tracks.length) % CONFIG.tracks.length;
+        const t = CONFIG.tracks[activeTrackIdx];
+        synthStep = 0;
+        synthElapsed = 0;
+        if (trackTitleEl) trackTitleEl.textContent = t.title;
+        if (trackArtistEl) trackArtistEl.textContent = t.artist;
+        if (trackLinerEl) trackLinerEl.textContent = t.liner;
+        if (audioCurrentEl) audioCurrentEl.textContent = '0:00';
+        if (audioDurationEl) audioDurationEl.textContent = formatTime(t.durationSec);
+        if (audioSeek) audioSeek.value = '0';
+
+        if (localAudio && !localAudio.paused) localAudio.pause();
+        stopAudioTimers();
+        if (autoPlay) playCurrentTrack();
+        else syncPlayerUI();
+      }
+
+      if (localAudio) {
+        localAudio.addEventListener('error', () => {
+          localMp3Failed = true;
+          if (isPlaying && activeTrackIdx === 0) startSynthLoop();
+        });
+      }
+
+      if (musicBtn) musicBtn.addEventListener('click', () => (isPlaying ? pauseCurrentTrack() : playCurrentTrack()));
+      if (vinylPlay) vinylPlay.addEventListener('click', () => (isPlaying ? pauseCurrentTrack() : playCurrentTrack()));
+      if (vinylPrev) vinylPrev.addEventListener('click', () => loadTrack(activeTrackIdx - 1, isPlaying));
+      if (vinylNext) vinylNext.addEventListener('click', () => loadTrack(activeTrackIdx + 1, isPlaying));
+
+      if (audioSeek) {
+        audioSeek.addEventListener('input', (e) => {
+          const pct = parseFloat(e.target.value) / 100;
+          if (isUsingMp3() && localAudio.duration) {
+            localAudio.currentTime = pct * localAudio.duration;
+          } else {
+            synthElapsed = pct * CONFIG.tracks[activeTrackIdx].durationSec;
+          }
+          if (audioCurrentEl) {
+            const total = isUsingMp3() && localAudio.duration ? localAudio.duration : CONFIG.tracks[activeTrackIdx].durationSec;
+            audioCurrentEl.textContent = formatTime(pct * total);
+          }
+        });
+      }
+
+      if (audioVolume) {
+        audioVolume.addEventListener('input', (e) => {
+          if (localAudio) localAudio.volume = parseFloat(e.target.value);
+        });
+      }
+
+      renderTrackList();
+      loadTrack(0, false);
+
+      /* ======================================================================
+         3. VELVET CURTAIN & SECRET PIN LOCK (PIN: 1111)
+         ====================================================================== */
+      const curtainStage = document.getElementById('curtain-stage');
+      const pinOverlay = document.getElementById('pin-overlay');
+      const pinDots = document.querySelectorAll('#pin-diamonds .pin-diamond');
+      const pinStatus = document.getElementById('pin-status');
+      const pinKeypad = document.getElementById('pin-keypad');
+      const relockBtn = document.getElementById('relock-btn');
+
+      let enteredPin = '';
+      let isUnlocked = false;
+      let isChecking = false;
+      let curtainTimers = [];
+
+      function clearCurtainTimers() {
+        curtainTimers.forEach((id) => clearTimeout(id));
+        curtainTimers = [];
+      }
+
+      function updatePinUI(mode) {
+        pinDots.forEach((dot, i) => {
+          dot.classList.remove('is-filled', 'is-error', 'is-ok');
+          if (mode === 'error') dot.classList.add('is-error');
+          else if (mode === 'ok') dot.classList.add('is-ok');
+          else if (i < enteredPin.length) dot.classList.add('is-filled');
+        });
+      }
+
+      function unlockCurtains() {
+        clearCurtainTimers();
+        isUnlocked = true;
+        updatePinUI('ok');
+        if (pinStatus) {
+          pinStatus.classList.add('is-ok');
+          pinStatus.textContent = 'Tirai terbuka untukmu...';
+        }
+        softVibrate([22, 32, 22]);
+        // Warm ascending harp-like chord as light spills through the curtains
+        [392.0, 493.88, 587.33, 783.99].forEach((freq, idx) => {
+          curtainTimers.push(setTimeout(() => playChime(freq, 0.55 + idx * 0.12), idx * 95));
+        });
+
+        // Phase 1: keypad dissolves, golden seam glows, curtains part a whisper
+        if (curtainStage) curtainStage.classList.add('is-unlocking');
+        spawnSeamCascade(36);
+        playCurrentTrack();
+
+        // Phase 2: grand draped sweep opening + glowing stage reveal
+        curtainTimers.push(setTimeout(() => {
+          if (curtainStage) curtainStage.classList.add('is-open');
+          spawnSparkles(44, 0.46);
+        }, 420));
+
+        // Subtle second ribbon of bokeh following the sweeping velvet edge
+        curtainTimers.push(setTimeout(() => {
+          spawnSeamCascade(22);
+        }, 760));
+
+        // Unlock scroll right after the center viewport clears smoothly
+        curtainTimers.push(setTimeout(() => {
+          document.body.classList.remove('curtain-locked');
+          isChecking = false;
+          updateReadingProgress();
+        }, 1100));
+      }
+
+      function handlePinCheck() {
+        isChecking = true;
+        if (enteredPin === CONFIG.secretPin) {
+          unlockCurtains();
+        } else {
+          updatePinUI('error');
+          if (pinStatus) {
+            pinStatus.classList.remove('is-ok');
+            pinStatus.textContent = 'Kode belum tepat, coba lagi pelan-pelan.';
+          }
+          if (pinOverlay) {
+            pinOverlay.classList.remove('is-shaking');
+            void pinOverlay.offsetWidth;
+            pinOverlay.classList.add('is-shaking');
+          }
+          softVibrate(75);
+          playChime(233.08, 0.25);
+
+          setTimeout(() => {
+            enteredPin = '';
+            updatePinUI('');
+            isChecking = false;
+          }, 520);
+        }
+      }
+
+      function pushPinDigit(digit) {
+        if (isUnlocked || isChecking || enteredPin.length >= 4) return;
+        if (pinStatus) pinStatus.textContent = '';
+        enteredPin += digit;
+        updatePinUI('');
+        softVibrate(12);
+        playChime(392 + enteredPin.length * 48, 0.14);
+        if (enteredPin.length === 4) handlePinCheck();
+      }
+
+      if (pinKeypad) {
+        pinKeypad.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          const digit = btn.getAttribute('data-digit');
+          const action = btn.getAttribute('data-action');
+          if (digit !== null) pushPinDigit(digit);
+          else if (action === 'back' && !isChecking && enteredPin.length > 0) {
+            enteredPin = enteredPin.slice(0, -1);
+            updatePinUI('');
+          } else if (action === 'clear' && !isChecking) {
+            enteredPin = '';
+            if (pinStatus) pinStatus.textContent = '';
+            updatePinUI('');
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (isUnlocked) return;
+        if (/^[0-9]$/.test(e.key)) pushPinDigit(e.key);
+        else if (e.key === 'Backspace' && !isChecking) {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinUI('');
+        } else if (e.key === 'Escape' && !isChecking) {
+          enteredPin = '';
+          if (pinStatus) pinStatus.textContent = '';
+          updatePinUI('');
+        }
+      });
+
+      if (relockBtn) {
+        relockBtn.addEventListener('click', () => {
+          clearCurtainTimers();
+          isUnlocked = false;
+          isChecking = false;
+          enteredPin = '';
+          updatePinUI('');
+          if (pinStatus) {
+            pinStatus.classList.remove('is-ok');
+            pinStatus.textContent = '';
+          }
+          document.body.classList.add('curtain-locked');
+          if (curtainStage) {
+            curtainStage.classList.remove('is-open');
+            curtainStage.classList.remove('is-unlocking');
+          }
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      }
+
+      /* ======================================================================
+         4. CONTINUOUS VERTICAL READING PROGRESS & SMOOTH JUMPS
+         ====================================================================== */
+      const readingFill = document.getElementById('reading-fill');
+      let progressPending = false;
+
+      function updateReadingProgress() {
+        progressPending = false;
+        if (!readingFill) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+        readingFill.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!progressPending) {
+          progressPending = true;
+          requestAnimationFrame(updateReadingProgress);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateReadingProgress, { passive: true });
+
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.querySelector(btn.getAttribute('data-jump'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      /* ======================================================================
+         5. LIVE LOVE COUNTER
+         ====================================================================== */
+      const cntDays = document.getElementById('cnt-days');
+      const cntHours = document.getElementById('cnt-hours');
+      const cntMins = document.getElementById('cnt-mins');
+      const cntSecs = document.getElementById('cnt-secs');
+      const startTimeMs = new Date(CONFIG.relationshipStartDate).getTime();
+
+      function tickCounter() {
+        const diff = Math.max(0, Date.now() - (Number.isNaN(startTimeMs) ? Date.now() : startTimeMs));
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        if (cntDays) cntDays.textContent = String(days);
+        if (cntHours) cntHours.textContent = String(hrs).padStart(2, '0');
+        if (cntMins) cntMins.textContent = String(mins).padStart(2, '0');
+        if (cntSecs) cntSecs.textContent = String(secs).padStart(2, '0');
+      }
+      tickCounter();
+      setInterval(tickCounter, 1000);
+
+      /* ======================================================================
+         6. STORY GALLERY & TIMELINE
+         ====================================================================== */
+      const storyPrint = document.getElementById('story-print');
+      const storyPhoto = document.getElementById('story-photo');
+      const storyDate = document.getElementById('story-date');
+      const storyTitle = document.getElementById('story-title');
+      const storyNote = document.getElementById('story-note');
+      const storyCounter = document.getElementById('story-counter');
+      const storyPrev = document.getElementById('story-prev');
+      const storyNext = document.getElementById('story-next');
+      const timelineList = document.getElementById('timeline-list');
+      let storyIdx = 0;
+
+      function setStoryIndex(next) {
+        storyIdx = (next + CONFIG.stories.length) % CONFIG.stories.length;
+        const item = CONFIG.stories[storyIdx];
+        if (storyPhoto) {
+          storyPhoto.classList.add('is-fading');
+          setTimeout(() => {
+            storyPhoto.onerror = () => {
+              storyPhoto.onerror = null;
+              storyPhoto.src = item.fallback;
+            };
+            storyPhoto.src = item.src;
+            storyPhoto.alt = item.title;
+            storyPhoto.classList.remove('is-fading');
+          }, 150);
+        }
+        if (storyDate) storyDate.textContent = `Chapter ${item.roman} • ${item.date}`;
+        if (storyTitle) storyTitle.textContent = item.title;
+        if (storyNote) storyNote.textContent = item.note;
+        if (storyCounter) storyCounter.textContent = `0${storyIdx + 1} / 0${CONFIG.stories.length}`;
+
+        if (timelineList) {
+          timelineList.querySelectorAll('.timeline-entry').forEach((el, i) => {
+            el.classList.toggle('is-active', i === storyIdx);
+          });
+        }
+      }
+
+      if (timelineList) {
+        CONFIG.stories.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'timeline-entry';
+          btn.innerHTML = `
+            <span class="timeline-roman">${item.roman}</span>
+            <span class="timeline-body">
+              <span class="timeline-entry-title">${item.title}</span>
+              <span class="timeline-entry-date">${item.date}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            setStoryIndex(idx);
+            if (storyPrint) storyPrint.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          timelineList.appendChild(btn);
+        });
+      }
+
+      if (storyPrev) storyPrev.addEventListener('click', () => setStoryIndex(storyIdx - 1));
+      if (storyNext) storyNext.addEventListener('click', () => setStoryIndex(storyIdx + 1));
+      setStoryIndex(0);
+
+      /* ======================================================================
+         7. 3D FLIP CARD DECK (REASONS I CHOOSE YOU)
+         ====================================================================== */
+      const flipInner = document.getElementById('flip-card-inner');
+      const cardFrontNum = document.getElementById('card-front-num');
+      const cardFrontText = document.getElementById('card-front-text');
+      const cardBackNum = document.getElementById('card-back-num');
+      const cardBackText = document.getElementById('card-back-text');
+      const cardCounter = document.getElementById('card-counter');
+      const cardFavFront = document.getElementById('card-fav-front');
+      const cardFavBack = document.getElementById('card-fav-back');
+      const cardPrev = document.getElementById('card-prev');
+      const cardNext = document.getElementById('card-next');
+      const cardShuffle = document.getElementById('card-shuffle');
+      const cardDots = document.getElementById('card-dots');
+
+      let cardIdx = 0;
+      let isFlipped = false;
+      let favSet = new Set(safeGet('velvetNoelFavs', []));
+
+      function renderCard() {
+        const item = CONFIG.reasons[cardIdx];
+        const isFav = favSet.has(cardIdx);
+        if (cardFrontNum) cardFrontNum.textContent = `Note 0${cardIdx + 1}`;
+        if (cardBackNum) cardBackNum.textContent = `Side B • 0${cardIdx + 1}`;
+        if (cardFrontText) cardFrontText.textContent = item.front;
+        if (cardBackText) cardBackText.textContent = item.back;
+        if (cardCounter) cardCounter.textContent = `0${cardIdx + 1} / 0${CONFIG.reasons.length}`;
+        if (cardFavFront) cardFavFront.textContent = isFav ? '♥' : '♡';
+        if (cardFavBack) cardFavBack.textContent = isFav ? '♥' : '♡';
+        if (flipInner) flipInner.classList.toggle('is-flipped', isFlipped);
+        if (cardDots) {
+          cardDots.querySelectorAll('.deck-dot').forEach((d, i) => d.classList.toggle('is-active', i === cardIdx));
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        if (favSet.has(cardIdx)) {
+          favSet.delete(cardIdx);
+          showToast('Dihapus dari favorit.');
+        } else {
+          favSet.add(cardIdx);
+          showToast('Disimpan ke catatan favorit.');
+          softVibrate(15);
+        }
+        safeSet('velvetNoelFavs', Array.from(favSet));
+        renderCard();
+      }
+
+      if (cardDots) {
+        CONFIG.reasons.forEach((_, idx) => {
+          const dot = document.createElement('span');
+          dot.className = 'deck-dot';
+          cardDots.appendChild(dot);
+        });
+      }
+
+      if (flipInner) {
+        flipInner.addEventListener('click', () => {
+          isFlipped = !isFlipped;
+          flipInner.classList.toggle('is-flipped', isFlipped);
+        });
+        flipInner.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            isFlipped = !isFlipped;
+            flipInner.classList.toggle('is-flipped', isFlipped);
+          }
+        });
+      }
+      if (cardFavFront) cardFavFront.addEventListener('click', toggleFav);
+      if (cardFavBack) cardFavBack.addEventListener('click', toggleFav);
+      if (cardPrev) cardPrev.addEventListener('click', () => { isFlipped = false; cardIdx = (cardIdx - 1 + CONFIG.reasons.length) % CONFIG.reasons.length; renderCard(); });
+      if (cardNext) cardNext.addEventListener('click', () => { isFlipped = false; cardIdx = (cardIdx + 1) % CONFIG.reasons.length; renderCard(); });
+      if (cardShuffle) cardShuffle.addEventListener('click', () => {
+        isFlipped = false;
+        let pick = Math.floor(Math.random() * CONFIG.reasons.length);
+        if (pick === cardIdx) pick = (pick + 1) % CONFIG.reasons.length;
+        cardIdx = pick;
+        renderCard();
+      });
+      renderCard();
+
+      /* ======================================================================
+         8. SCRATCH-OFF DATE VOUCHERS (POINTER + TOUCH SAFE)
+         ====================================================================== */
+      const voucherTabs = document.getElementById('voucher-tabs');
+      const voucherStage = document.getElementById('voucher-stage');
+      const voucherCode = document.getElementById('voucher-code');
+      const voucherTitle = document.getElementById('voucher-title');
+      const voucherDesc = document.getElementById('voucher-desc');
+      const voucherNote = document.getElementById('voucher-note');
+      const voucherCanvas = document.getElementById('voucher-canvas');
+      const voucherRevealBtn = document.getElementById('voucher-reveal-btn');
+      const voucherResetBtn = document.getElementById('voucher-reset-btn');
+      const vCtx = voucherCanvas ? voucherCanvas.getContext('2d', { willReadFrequently: true }) : null;
+
+      let activeVoucherIdx = 0;
+      let revealedState = safeGet('velvetNoelVouchers', [false, false, false]);
+      if (!Array.isArray(revealedState) || revealedState.length !== CONFIG.vouchers.length) {
+        revealedState = CONFIG.vouchers.map(() => false);
+      }
+      let isScratching = false;
+      let lastScratchPoint = null;
+      let scratchMoves = 0;
+
+      function paintVoucherFoil(alreadyRevealed) {
+        if (!voucherCanvas || !vCtx || !voucherStage) return;
+        const rect = voucherStage.getBoundingClientRect();
+        const cssW = Math.max(240, Math.round(rect.width || 360));
+        const cssH = Math.max(150, Math.round(rect.height || 178));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        voucherCanvas.width = cssW * dpr;
+        voucherCanvas.height = cssH * dpr;
+        vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (alreadyRevealed) {
+          vCtx.clearRect(0, 0, cssW, cssH);
+          voucherCanvas.classList.add('is-cleared');
+          return;
+        }
+
+        voucherCanvas.classList.remove('is-cleared');
+        vCtx.globalCompositeOperation = 'source-over';
+        const grad = vCtx.createLinearGradient(0, 0, cssW, cssH);
+        grad.addColorStop(0, '#B98E71');
+        grad.addColorStop(0.35, '#DFBC9F');
+        grad.addColorStop(0.7, '#C49A7D');
+        grad.addColorStop(1, '#E6C6AB');
+        vCtx.fillStyle = grad;
+        vCtx.fillRect(0, 0, cssW, cssH);
+
+        // Subtle brushed horizontal grain
+        vCtx.fillStyle = 'rgba(255, 248, 240, 0.14)';
+        for (let y = 6; y < cssH; y += 8) {
+          vCtx.fillRect(0, y, cssW, 1);
+        }
+
+        vCtx.fillStyle = '#4A242B';
+        vCtx.font = 'italic 20px "Playfair Display", Georgia, serif';
+        vCtx.textAlign = 'center';
+        vCtx.fillText('Gosok Lapisan Ini', cssW * 0.5, cssH * 0.48);
+        vCtx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+        vCtx.fillText('TARIK JARI UNTUK MEMBUKA KUPON', cssW * 0.5, cssH * 0.63);
+      }
+
+      function markVoucherRevealed() {
+        if (revealedState[activeVoucherIdx]) return;
+        revealedState[activeVoucherIdx] = true;
+        safeSet('velvetNoelVouchers', revealedState);
+        if (voucherCanvas) voucherCanvas.classList.add('is-cleared');
+        spawnSparkles(32, 0.6);
+        softVibrate([20, 30]);
+        showToast(`Kupon "${CONFIG.vouchers[activeVoucherIdx].title}" terbuka.`);
+      }
+
+      function checkScratchRatio() {
+        if (!vCtx || !voucherCanvas || revealedState[activeVoucherIdx]) return;
+        try {
+          const data = vCtx.getImageData(0, 0, voucherCanvas.width, voucherCanvas.height).data;
+          let cleared = 0;
+          let total = 0;
+          for (let i = 3; i < data.length; i += 64) {
+            total++;
+            if (data[i] < 90) cleared++;
+          }
+          if (total > 0 && cleared / total > 0.4) {
+            markVoucherRevealed();
+          }
+        } catch (err) {
+          // Safe fallback if canvas read is restricted
+        }
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (!vCtx || !voucherCanvas || revealedState[activeVoucherIdx]) return;
+        const rect = voucherCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        vCtx.globalCompositeOperation = 'destination-out';
+        vCtx.lineCap = 'round';
+        vCtx.lineJoin = 'round';
+        vCtx.lineWidth = 34;
+
+        vCtx.beginPath();
+        if (lastScratchPoint) {
+          vCtx.moveTo(lastScratchPoint.x, lastScratchPoint.y);
+          vCtx.lineTo(x, y);
+          vCtx.stroke();
+        } else {
+          vCtx.arc(x, y, 18, 0, Math.PI * 2);
+          vCtx.fill();
+        }
+        lastScratchPoint = { x, y };
+        scratchMoves++;
+        if (scratchMoves % 10 === 0) checkScratchRatio();
+      }
+
+      if (voucherCanvas) {
+        voucherCanvas.addEventListener('pointerdown', (e) => {
+          if (revealedState[activeVoucherIdx]) return;
+          isScratching = true;
+          lastScratchPoint = null;
+          scratchMoves = 0;
+          try { voucherCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+          scratchAt(e.clientX, e.clientY);
+        });
+        voucherCanvas.addEventListener('pointermove', (e) => {
+          if (!isScratching) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+        const stopScratch = () => {
+          if (!isScratching) return;
+          isScratching = false;
+          lastScratchPoint = null;
+          checkScratchRatio();
+        };
+        voucherCanvas.addEventListener('pointerup', stopScratch);
+        voucherCanvas.addEventListener('pointercancel', stopScratch);
+      }
+
+      function selectVoucher(idx) {
+        activeVoucherIdx = idx;
+        const v = CONFIG.vouchers[idx];
+        if (voucherCode) voucherCode.textContent = v.code;
+        if (voucherTitle) voucherTitle.textContent = v.title;
+        if (voucherDesc) voucherDesc.textContent = v.desc;
+        if (voucherNote) voucherNote.textContent = v.note;
+        if (voucherTabs) {
+          voucherTabs.querySelectorAll('.voucher-tab').forEach((t, i) => {
+            t.classList.toggle('is-active', i === idx);
+          });
+        }
+        requestAnimationFrame(() => paintVoucherFoil(revealedState[idx]));
+      }
+
+      if (voucherTabs) {
+        CONFIG.vouchers.forEach((v, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'voucher-tab';
+          btn.setAttribute('role', 'tab');
+          btn.textContent = v.tab;
+          btn.addEventListener('click', () => selectVoucher(idx));
+          voucherTabs.appendChild(btn);
+        });
+      }
+
+      if (voucherRevealBtn) voucherRevealBtn.addEventListener('click', markVoucherRevealed);
+      if (voucherResetBtn) voucherResetBtn.addEventListener('click', () => {
+        revealedState[activeVoucherIdx] = false;
+        safeSet('velvetNoelVouchers', revealedState);
+        paintVoucherFoil(false);
+      });
+
+      selectVoucher(0);
+
+      /* ======================================================================
+         9. SEALED ENVELOPES ("OPEN WHEN...") & LETTER MODAL
+         ====================================================================== */
+      const envelopesGrid = document.getElementById('envelopes-grid');
+      const letterModal = document.getElementById('letter-modal');
+      const letterModalTag = document.getElementById('letter-modal-tag');
+      const letterModalTitle = document.getElementById('letter-modal-title');
+      const letterModalBody = document.getElementById('letter-modal-body');
+      const letterModalClose = document.getElementById('letter-modal-close');
+
+      function openLetter(env) {
+        if (letterModalTag) letterModalTag.textContent = `Sealed Letter ${env.roman}`;
+        if (letterModalTitle) letterModalTitle.textContent = env.heading;
+        if (letterModalBody) letterModalBody.textContent = env.body;
+        if (letterModal) letterModal.classList.add('is-open');
+        softVibrate(14);
+      }
+
+      function closeLetter() {
+        if (letterModal) letterModal.classList.remove('is-open');
+      }
+
+      if (envelopesGrid) {
+        CONFIG.envelopes.forEach((env) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'envelope-btn';
+          btn.innerHTML = `
+            <span class="envelope-body" aria-hidden="true">
+              <span class="wax-seal">${env.roman}</span>
+            </span>
+            <span class="envelope-caption">${env.title}</span>
+            <span class="envelope-sub">${env.sub}</span>
+          `;
+          btn.addEventListener('click', () => openLetter(env));
+          envelopesGrid.appendChild(btn);
+        });
+      }
+
+      if (letterModalClose) letterModalClose.addEventListener('click', closeLetter);
+      if (letterModal) letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) closeLetter();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && letterModal && letterModal.classList.contains('is-open')) {
+          closeLetter();
+        }
+      });
+
+      /* ======================================================================
+         10. WISH JOURNAL (LOCALSTORAGE PERSISTED + LANTERN RELEASE)
+         ====================================================================== */
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const wishArchiveList = document.getElementById('wish-archive-list');
+      let wishes = safeGet('velvetNoelWishes', []);
+      if (!Array.isArray(wishes)) wishes = [];
+
+      function renderWishes() {
+        if (!wishArchiveList) return;
+        wishArchiveList.innerHTML = '';
+        if (wishes.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'wish-empty';
+          empty.textContent = 'Belum ada harapan yang ditulis. Mulailah dengan satu kalimat kecil di atas.';
+          wishArchiveList.appendChild(empty);
+          return;
+        }
+        wishes.forEach((w, idx) => {
+          const row = document.createElement('div');
+          row.className = 'wish-item';
+          const text = document.createElement('span');
+          text.className = 'wish-item-text';
+          text.textContent = w.text;
+          const date = document.createElement('span');
+          date.className = 'wish-item-date';
+          date.textContent = w.date || 'Desember';
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'wish-del-btn';
+          del.setAttribute('aria-label', 'Hapus harapan');
+          del.textContent = '×';
+          del.addEventListener('click', () => {
+            wishes.splice(idx, 1);
+            safeSet('velvetNoelWishes', wishes);
+            renderWishes();
+          });
+          row.appendChild(text);
+          row.appendChild(date);
+          row.appendChild(del);
+          wishArchiveList.appendChild(row);
+        });
+      }
+
+      if (wishForm) {
+        wishForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = (wishInput ? wishInput.value : '').trim();
+          if (!val) {
+            showToast('Tulis satu harapan singkat dulu ya.');
+            return;
+          }
+          const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+          wishes.unshift({ text: val, date: today });
+          safeSet('velvetNoelWishes', wishes);
+          if (wishInput) wishInput.value = '';
+          renderWishes();
+          spawnWishLantern();
+          playChime(587.33, 0.45);
+          showToast('Harapanmu dilepaskan ke langit malam.');
+        });
+      }
+
+      renderWishes();
+      updateReadingProgress();
+    });
+  </script>
+</body>
+</html>
